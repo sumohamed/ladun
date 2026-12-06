@@ -1,0 +1,71 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 100%; // 16px
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	color-scheme: light;
+
+	&[data-theme="dark"] {
+		color-scheme: dark;
+	}
+
+	&[data-theme="light"] {
+		color-scheme: light;
+	}
+}
+
+body {
+	min-height: 100svh;
+	font-family: var(--font-body, "Readex Pro", sans-serif);
+	background-color: var(--bg);
+	color: var(--muted);
+	font-size: var(--fs-md);
+	line-height: var(--lh-loose, 1.8);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
+}
+
+img,
+picture,
+svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	border: none;
+	background: none;
+}

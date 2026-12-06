@@ -1,0 +1,53 @@
+:root[data-theme="light"] {
+	--bg-image: url("../assets/images/why-us-light.jpeg");
+	--bg: #f5efe6;
+	--bg-alt: #ebe1d3;
+	--surface: #fbf7f1;
+	--text: #2b2118;
+	--muted: #7a6a5b;
+	--primary: #a8763e;
+	--accent: #c9a27a;
+	--border: #e3d6c5;
+	--border-focus: #a8763e;
+	--success: #5b7f4a;
+	--success-bg: #e6eedf;
+	--error: #b5483a;
+	--error-bg: #f5e0db;
+	--shadow-card: 0 4px 12px rgba(43, 33, 24, 0.08);
+	--shadow-card-hover: 0 8px 20px rgba(43, 33, 24, 0.18);
+	--gradient-header: linear-gradient(135deg, #f5efe6 0%, #e3d0b8 100%);
+	--gradient-footer: linear-gradient(180deg, #d9c3a5 0%, #a8763e 100%);
+	--gradient-hero: linear-gradient(
+		135deg,
+		#f5efe6 0%,
+		#c9a27a 60%,
+		#a8763e 100%
+	);
+}
+
+:root[data-theme="dark"] {
+	--bg-image: url("../assets/images/why-us-dark.jpeg");
+	--bg: #120e0b;
+	--bg-alt: #1f1812;
+	--surface: #30261c;
+	--text: #f3ebe0;
+	--muted: #a99a8a;
+	--primary: #d4a373;
+	--accent: #8c5a3c;
+	--border: #4a3b2d;
+	--border-focus: #d4a373;
+	--success: #8fb87a;
+	--success-bg: #1f2a1b;
+	--error: #e07a6a;
+	--error-bg: #301915;
+	--shadow-card: 0 4px 12px rgba(0, 0, 0, 0.4);
+	--shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.65);
+	--gradient-header: linear-gradient(135deg, #120e0b 0%, #261c15 100%);
+	--gradient-footer: linear-gradient(180deg, #30261c 0%, #0d0a08 100%);
+	--gradient-hero: linear-gradient(
+		135deg,
+		#14100d 0%,
+		#3a2819 60%,
+		#8c5a3c 100%
+	);
+}

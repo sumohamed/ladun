@@ -1,0 +1,33 @@
+h1,
+h2,
+h3,
+h4 {
+	font-weight: var(--fw-bold);
+	color: var(--text);
+	font-family: var(--font-heading);
+	line-height: var(--lh-tight);
+	opacity: 0.8;
+}
+
+h1 {
+	font-size: var(--fs-4xl);
+}
+h2 {
+	font-size: var(--fs-3xl);
+}
+h3 {
+	font-size: var(--fs-2xl);
+}
+h4 {
+	font-size: var(--fs-xl);
+}
+h5 {
+	font-size: var(--fs-lg);
+}
+
+p {
+	font-size: var(--fs-md);
+	line-height: var(--lh-body);
+	color: var(--muted);
+	font-weight: var(--fw-regular);
+}

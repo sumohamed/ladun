@@ -1,0 +1,22 @@
+.btn {
+	padding: var(--space-xs) var(--space-sm);
+	display: inline-block;
+	color: var(--text);
+	cursor: pointer;
+	transition: all var(--duration-normal) ease-in;
+
+	&__primary {
+		border-radius: var(--space-xs);
+		background-color: var(--primary);
+		&:hover {
+			background-color: color-mix(in srgb, var(--primary), black 15%);
+		}
+	}
+
+	&__secondary {
+		font-size: var(--fs-xs);
+		&:hover {
+			color: color-mix(in srgb, var(--primary), black 15%);
+		}
+	}
+}

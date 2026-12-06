@@ -1,0 +1,86 @@
+@use "./mixins" as *;
+
+.container {
+	width: calc(100% - 2rem);
+	max-width: 80em;
+	margin-inline: auto;
+	&[data-style="small"] {
+		max-width: 70em;
+	}
+}
+
+.status {
+	padding-inline: var(--space-xs);
+	font-size: var(--fs-sm);
+	@include flex(row, var(--space-xs)) {
+		align-items: center;
+	}
+	&.error {
+		color: var(--error);
+	}
+	&.success {
+		color: var(--success);
+	}
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.icon {
+	width: 22px;
+	height: 22px;
+	svg {
+		object-fit: contain;
+	}
+}
+
+.section {
+	padding-block: var(--space-2xl);
+
+	&[data-style="base"] {
+		background-color: var(--surface);
+	}
+	&[data-style="accent"] {
+		background-color: var(--bg-alt);
+	}
+
+	&__head {
+		text-align: center;
+
+		&--title {
+			@include flex(column, var(--space-xs)) {
+				align-items: center;
+			}
+		}
+
+		&--heading {
+			@include flex {
+				justify-content: center;
+				align-items: center;
+			}
+
+			h2 {
+				padding-inline: var(--space-xs);
+			}
+		}
+
+		&--shape {
+			height: 10px;
+			width: 100px;
+			fill: var(--accent);
+		}
+	}
+
+	&__body {
+		padding-top: var(--space-lg);
+	}
+}

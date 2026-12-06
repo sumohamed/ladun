@@ -1,0 +1,60 @@
+@use "sass:map";
+//600 - 900 - 1024
+$breakpoints: (
+	"small": 37.5em,
+	"medium": 56.25em,
+	"large": 64em,
+);
+
+:root {
+	@each $key, $value in $breakpoints {
+		--bp-#{$key}: #{$value};
+	}
+}
+
+@mixin breakpoint-up($size) {
+	$width: map.get($breakpoints, $size);
+
+	@if $width {
+		@media (min-width: $width) {
+			@content;
+		}
+	} @else {
+		@warn "المقاس '#{$size}' غير معرف داخل المتغيرات.";
+	}
+}
+
+@mixin breakpoint-down($size) {
+	$width: map.get($breakpoints, $size);
+
+	@if $width {
+		@media (max-width: ($width - 0.02em)) {
+			@content;
+		}
+	} @else {
+		@warn "المقاس '#{$size}' غير معرف داخل المتغيرات.";
+	}
+}
+
+@mixin flex($direction: null, $gap: null) {
+	display: flex;
+	flex-direction: $direction;
+	gap: $gap;
+	@content;
+}
+
+@mixin grid($cols: 1fr, $gap: null) {
+	display: grid;
+	grid-template-columns: $cols;
+	gap: $gap;
+	@content;
+}
+
+@mixin position($type, $top: null, $right: null, $bottom: null, $left: null) {
+	position: $type;
+	top: $top;
+	right: $right;
+	bottom: $bottom;
+	left: $left;
+	@content;
+}

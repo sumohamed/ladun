@@ -1,0 +1,325 @@
+@use "../mixins" as *;
+.logo {
+	&__img {
+		width: 180px;
+	}
+}
+
+.icon {
+	color: var(--primary);
+}
+
+.header {
+	padding-block: var(--space-xs);
+	position: relative;
+
+	.btn__toggler {
+		@include breakpoint-up(medium) {
+			display: none;
+		}
+	}
+
+	.btn__theme {
+		position: relative;
+		width: 56px;
+		height: 28px;
+		padding: 3px;
+		flex-shrink: 0;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+
+		&--toggle {
+			@include flex {
+				justify-content: space-between;
+				align-items: center;
+			}
+			width: 100%;
+			height: 100%;
+		}
+
+		&--thump {
+			@include position(absolute, $top: 50%, $left: 3px);
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background-color: var(--accent);
+			transform: translateY(-50%);
+			transition: transform var(--duration-normal) ease;
+
+			&.right {
+				transform: translate(28px, -50%);
+			}
+		}
+	}
+
+	&__top {
+		background-color: var(--bg);
+		padding-bottom: var(--space-xs);
+		.container {
+			@include grid(1fr auto 1fr) {
+				align-items: center;
+			}
+		}
+
+		.search-wrapper {
+			justify-self: flex-start;
+			position: relative;
+			flex: none;
+			width: 45px;
+			height: 45px;
+
+			&__btn {
+				@include flex {
+					align-items: center;
+					justify-content: center;
+				}
+				position: absolute;
+				top: 0;
+				inset-inline-start: 0;
+				z-index: 3;
+				width: 45px;
+				height: 45px;
+				color: var(--primary);
+			}
+
+			.input-holder {
+				position: absolute;
+				top: 0;
+				inset-inline-start: 0;
+				z-index: 2;
+				width: 45px;
+				height: 45px;
+				overflow: hidden;
+				border-radius: var(--space-sm);
+				background: transparent;
+				pointer-events: none;
+				transition:
+					width 0.3s ease-in-out,
+					background 0.3s ease-in-out;
+
+				.input {
+					position: absolute;
+					inset: 0;
+					width: 100%;
+					height: 100%;
+					padding-block: 0;
+					padding-inline-start: calc(45px + var(--space-xs));
+					padding-inline-end: var(--space-md);
+					opacity: 0;
+					border: none;
+					outline: none;
+					background: transparent;
+					color: var(--text);
+					font-family: var(--font-body);
+					font-size: var(--fs-sm);
+					transition: opacity 0.3s ease-in-out 0.3s;
+
+					&::placeholder {
+						color: var(--muted);
+					}
+				}
+			}
+
+			&.active .input-holder {
+				width: 280px;
+				background: var(--accent);
+				pointer-events: auto;
+
+				.input {
+					opacity: 1;
+				}
+			}
+
+			.search-tooltip {
+				position: absolute;
+				top: calc(100% + var(--space-xs));
+				inset-inline-start: 0;
+				z-index: 3;
+				padding: var(--space-2xs);
+				background: var(--accent);
+				color: var(--text);
+				font-size: var(--fs-xs);
+				border-radius: var(--space-xs);
+				opacity: 0.7;
+				white-space: nowrap;
+			}
+		}
+
+		.user-actions {
+			justify-self: flex-end;
+
+			@include flex(row, var(--space-md)) {
+				align-items: center;
+			}
+
+			.btn__cart {
+				@include flex {
+					justify-content: center;
+					align-items: center;
+				}
+				position: relative;
+
+				.item-count {
+					@include position(absolute, $top: -2px, $left: -8px);
+					@include flex {
+						justify-content: center;
+						align-items: center;
+					}
+					line-height: 1;
+					background-color: var(--accent);
+					width: 20px;
+					height: 20px;
+					border-radius: 50%;
+					font-size: var(--fs-xs);
+				}
+			}
+		}
+	}
+
+	&__bottom {
+		@include breakpoint-down(medium) {
+			@include position(absolute, $top: 100%, $bottom: 0, $left: 0);
+			height: calc(100svh - 100%);
+			width: 100%;
+			max-width: 300px;
+			background-color: var(--bg-alt);
+			padding-block: var(--space-sm);
+			border-bottom: 1px solid var(--border);
+			display: none;
+			&.open {
+				display: block;
+			}
+		}
+		@include breakpoint-up(medium) {
+			border-bottom: 1px solid var(--border);
+			padding-block: var(--space-sm);
+		}
+
+		.navbar {
+			@include breakpoint-down(medium) {
+				@include flex(column, var(--space-lg)) {
+					align-items: center;
+				}
+
+				&__menu {
+					@include flex(column, var(--space-md)) {
+						align-items: center;
+					}
+				}
+
+				&__sub-menu {
+					margin-top: var(--space-xs);
+				}
+			}
+
+			&__menu {
+				position: relative;
+				width: 100%;
+				@include flex {
+					justify-content: space-around;
+					align-items: center;
+				}
+			}
+
+			&__sub-menu {
+				display: none;
+				&.open {
+					@include flex(column, var(--space-sm));
+					background-color: var(--surface);
+					padding: var(--space-sm);
+					border-radius: var(--space-sm);
+				}
+
+				@include breakpoint-up(medium) {
+					&.open {
+						position: absolute;
+						top: calc(100% + var(--space-sm));
+						left: 38%;
+						transform: translateX(-38%);
+					}
+				}
+			}
+
+			&__menu--item {
+				display: inline-block;
+				padding: var(--space-2xs) var(--space-lg);
+				color: var(--text);
+				opacity: 0.8;
+				transition: all var(--duration-normal) ease-in;
+
+				&.active {
+					color: var(--primary);
+				}
+			}
+		}
+	}
+
+	.user {
+		position: relative;
+		background-color: var(--surface);
+		border-radius: var(--space-sm);
+		width: 100%;
+
+		&__info {
+			@include flex {
+				justify-content: space-around;
+				align-items: center;
+			}
+			padding-block: var(--space-md);
+
+			&--image {
+				width: 60px;
+				height: 60px;
+				border-radius: 50%;
+				border: 4px solid var(--border);
+				background: transparent;
+				overflow: hidden;
+				@include flex {
+					justify-content: center;
+					align-items: center;
+				}
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					border-radius: inherit;
+				}
+			}
+		}
+
+		&__actions {
+			text-align: center;
+
+			.profile-link {
+				display: block;
+			}
+		}
+
+		@include breakpoint-up(medium) {
+			width: auto;
+			background-color: transparent;
+
+			&__info {
+				padding-block: 0;
+			}
+
+			&__actions {
+				display: none;
+
+				&.open {
+					@include flex(column, var(--space-sm));
+					position: absolute;
+					top: calc(100% + var(--space-xs));
+					inset-inline-end: 0;
+					z-index: 10;
+					min-width: 180px;
+					padding: var(--space-sm);
+					background-color: var(--surface);
+					border: 1px solid var(--border);
+					border-radius: var(--space-sm);
+					box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+				}
+			}
+		}
+	}
+}
