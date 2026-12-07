@@ -109,7 +109,7 @@
 
 .forgot-password {
 	width: 30%;
-	height: 50% !important;
+	min-height: 50% !important;
 	@include flex {
 		justify-content: center;
 		align-items: center;
