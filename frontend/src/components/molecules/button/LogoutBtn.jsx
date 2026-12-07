@@ -1,4 +1,4 @@
-import { Button } from "@/components/atoms";
+import { Button, Status } from "@/components/atoms";
 import { useAuth } from "@/hooks/useAuth";
 export const LogoutBtn = () => {
 	const { logout } = useAuth();
@@ -6,18 +6,24 @@ export const LogoutBtn = () => {
 	const handleLogout = () => {
 		logout.mutate(null, {
 			onSuccess: () => {
-				alert("تم تسجيل الخروج بنجاح");
 				window.location.href = "/login";
 			},
-			onError: (err) => alert(err.message),
 		});
 	};
 
 	return (
-		<Button
-			className="btn__secondary logout"
-			label="تسجيل الخروج"
-			onAction={handleLogout}
-		/>
+		<>
+			{logout.isError && (
+				<Status msg={logout.error.message} className="error position" />
+			)}
+			{logout.isPending && (
+				<Status msg="جاري تسجيل الخروج..." className="success position" />
+			)}
+			<Button
+				className="btn__secondary logout"
+				label="تسجيل الخروج"
+				onAction={handleLogout}
+			/>
+		</>
 	);
 };
