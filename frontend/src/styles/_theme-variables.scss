@@ -1,5 +1,8 @@
 :root[data-theme="light"] {
 	--bg-image: url("../assets/images/why-us-light.jpeg");
+	--login-image: url("../assets/images/login-light.jpeg");
+	--signup-image: url("../assets/images/signup-light.jpeg");
+	--reset-image: url("../assets/images/reset-pass-light.jpeg");
 	--bg: #f5efe6;
 	--bg-alt: #ebe1d3;
 	--surface: #fbf7f1;
@@ -27,6 +30,9 @@
 
 :root[data-theme="dark"] {
 	--bg-image: url("../assets/images/why-us-dark.jpeg");
+	--login-image: url("../assets/images/login-dark.jpeg");
+	--signup-image: url("../assets/images/signup-dark.jpeg");
+	--reset-image: url("../assets/images/reset-pass-dark.jpeg");
 	--bg: #120e0b;
 	--bg-alt: #1f1812;
 	--surface: #30261c;

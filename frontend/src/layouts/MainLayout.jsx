@@ -5,7 +5,7 @@ export const MainLayout = () => {
 	return (
 		<>
 			<Header />
-			<main>
+			<main className="main">
 				<Outlet />
 			</main>
 			<Footer />

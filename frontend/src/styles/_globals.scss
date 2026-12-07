@@ -1,14 +1,5 @@
 @use "./mixins" as *;
 
-.container {
-	width: calc(100% - 2rem);
-	max-width: 80em;
-	margin-inline: auto;
-	&[data-style="small"] {
-		max-width: 70em;
-	}
-}
-
 .status {
 	padding-inline: var(--space-xs);
 	font-size: var(--fs-sm);

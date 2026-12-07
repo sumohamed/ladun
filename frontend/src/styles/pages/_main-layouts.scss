@@ -1,0 +1,15 @@
+#root {
+	min-height: 100svh;
+	min-height: 100dvh;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+}
+
+.container {
+	width: calc(100% - 2rem);
+	max-width: 80em;
+	margin-inline: auto;
+	&[data-style="small"] {
+		max-width: 60em;
+	}
+}

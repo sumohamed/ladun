@@ -16,7 +16,7 @@ api.interceptors.response.use(
 );
 
 export const registerApi = (body) =>
-	api.post("/register", body).then((r) => r.data);
+	api.post("auth/register", body).then((r) => r.data);
 
 export const loginApi = (body) =>
 	api.post("auth/login", body).then((r) => r.data);

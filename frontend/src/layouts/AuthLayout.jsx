@@ -4,7 +4,7 @@ export const AuthLayout = () => {
 	return (
 		<>
 			<Header />
-			<main>
+			<main className="auth">
 				<Outlet />
 			</main>
 		</>
