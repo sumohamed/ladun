@@ -72,17 +72,15 @@ export const ResetPassword = () => {
 						value={resetData.confirmPassword}
 						onChange={handleResetChange}
 					/>
-					{resetPassword.isError || localError ? (
-						<Status
-							msg={resetPassword.error.message || localError}
-							className="error"
-						/>
-					) : null}
+					<Status
+						msg={localError || resetPassword.error?.message}
+						className="error"
+					/>
 
 					{resetPassword.isSuccess && (
 						<Status
 							msg={
-								resetPassword.data.message ||
+								resetPassword.data?.message ||
 								"تم إعادة تعيين كلمة المرور"
 							}
 							className="success"

@@ -31,7 +31,7 @@ export const appRoutes = createBrowserRouter([
 			{ path: "/login", element: <LoginPage /> },
 			{ path: "/register", element: <RegisterPage /> },
 			{ path: "/forget-password", element: <ForgetPassword /> },
-			{ path: "/reset-password", element: <ResetPassword /> },
+			{ path: "/reset-password/:token", element: <ResetPassword /> },
 		],
 	},
 	{
