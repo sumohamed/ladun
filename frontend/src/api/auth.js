@@ -24,7 +24,7 @@ export const loginApi = (body) =>
 export const logoutApi = () => api.post("auth/logout").then((r) => r.data);
 
 export const forgotPasswordApi = (body) =>
-	api.post("auth/forgot-password", body).then((r) => r.data);
+	api.post("auth/forget-password", body).then((r) => r.data);
 
 export const resetPasswordApi = ({ token, password }) =>
 	api.patch(`auth/reset-password/${token}`, { password }).then((r) => r.data);
